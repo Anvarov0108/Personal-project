@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raqobatchilar Ma'lumot Formasi</title>
+    <link rel="stylesheet" href="assets/style/style.css">
+</head>
+<body>
+    <div class="container">
+        <form id="competitor-form">
+            <h1>Raqobatchilar Ma'lumotlarini Yig'ish Bot Formasi</h1>
+            <fieldset>
+                <legend>1. Raqobatchi ma'lumotlari</legend>
+                <label>
+                    Kompaniya nomi:
+                    <input type="text" name="company_name" required>
+                </label>
+                <label>
+                    Telefon raqami:
+                    <input type="tel" name="phone" required>
+                </label>
+                <label>
+                    Lokatsiyasi (manzil yoki shahar):
+                    <input type="text" name="location">
+                </label>
+            </fieldset>
+            <fieldset id="products-container">
+                <legend>2. Mahsulotlar haqida ma'lumot</legend>
+                <div class="product">
+                    <label>
+                        Mahsulot nomi:
+                        <input type="text" name="product_name[]">
+                    </label>
+                    <label>
+                        Mahsulot tavsifi (agar kerak bo'lsa):
+                        <textarea name="product_desc[]"></textarea>
+                    </label>
+                    <label>
+                        Narxi (valyutada aniqlik kiriting):
+                        <input type="text" name="product_price[]">
+                    </label>
+                </div>
+            </fieldset>
+            <button type="button" id="add-product">Yana mahsulot qo'shish</button>
+            <button type="submit">Yuborish</button>
+        </form>
+    </div>
+    <script>
+        document.getElementById('add-product').addEventListener('click', function() {
+            const container = document.getElementById('products-container');
+            const product = container.querySelector('.product').cloneNode(true);
+            product.querySelectorAll('input, textarea').forEach(el => el.value = '');
+            container.appendChild(product);
+        });
+    </script>
+</body>
+</html>
